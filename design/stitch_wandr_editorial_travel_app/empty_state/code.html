@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Wandr - Empty State</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&amp;family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Custom Font (Geist placeholder using system sans-serif for reliability if not injected, but keeping class names as requested) -->
+<style>
+        @font-face {
+            font-family: 'Geist';
+            src: local('system-ui');
+        }
+    </style>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Config -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-error": "#ffffff",
+                        "on-tertiary": "#ffffff",
+                        "tertiary-container": "#737573",
+                        "secondary-fixed": "#d8e2ff",
+                        "on-background": "#1c1b1b",
+                        "surface-container-low": "#f6f3f2",
+                        "on-secondary": "#ffffff",
+                        "on-primary-container": "#fffbff",
+                        "on-surface-variant": "#58413d",
+                        "outline-variant": "#dfbfb9",
+                        "primary-fixed-dim": "#ffb4a5",
+                        "on-primary-fixed": "#3f0400",
+                        "on-surface": "#1c1b1b",
+                        "surface-bright": "#fcf9f8",
+                        "secondary-container": "#2170e4",
+                        "on-secondary-container": "#fefcff",
+                        "on-tertiary-fixed": "#1a1c1b",
+                        "on-primary-fixed-variant": "#881e0c",
+                        "tertiary-fixed": "#e2e3e1",
+                        "on-tertiary-container": "#fdfdfb",
+                        "surface": "#fcf9f8",
+                        "surface-variant": "#e5e2e1",
+                        "on-secondary-fixed": "#001a42",
+                        "secondary-fixed-dim": "#adc6ff",
+                        "surface-container": "#f0edec",
+                        "inverse-surface": "#313030",
+                        "tertiary-fixed-dim": "#c6c7c5",
+                        "secondary": "#0058be",
+                        "error-container": "#ffdad6",
+                        "on-tertiary-fixed-variant": "#454746",
+                        "tertiary": "#5b5c5b",
+                        "primary-fixed": "#ffdad3",
+                        "background": "#fcf9f8",
+                        "inverse-primary": "#ffb4a5",
+                        "surface-tint": "#aa3621",
+                        "on-primary": "#ffffff",
+                        "surface-dim": "#dcd9d9",
+                        "on-secondary-fixed-variant": "#004395",
+                        "surface-container-high": "#ebe7e7",
+                        "outline": "#8c716c",
+                        "surface-container-highest": "#e5e2e1",
+                        "on-error-container": "#93000a",
+                        "surface-container-lowest": "#ffffff",
+                        "inverse-on-surface": "#f3f0ef",
+                        "primary-container": "#c84c35",
+                        "error": "#ba1a1a",
+                        "primary": "#a6341f"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-desktop": "64px",
+                        "margin-mobile": "20px",
+                        "stack-md": "16px",
+                        "unit": "4px",
+                        "gutter": "24px",
+                        "stack-sm": "8px",
+                        "stack-lg": "32px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Geist"],
+                        "body-md": ["Geist"],
+                        "headline-lg": ["Playfair Display"],
+                        "ui-medium": ["Geist"],
+                        "headline-lg-mobile": ["Playfair Display"],
+                        "display-lg": ["Playfair Display"],
+                        "label-mono": ["Space Mono"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "body-md": ["16px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "headline-lg": ["32px", { "lineHeight": "1.2", "fontWeight": "600" }],
+                        "ui-medium": ["14px", { "lineHeight": "1", "fontWeight": "500" }],
+                        "headline-lg-mobile": ["28px", { "lineHeight": "1.2", "fontWeight": "600" }],
+                        "display-lg": ["48px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "label-mono": ["12px", { "lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-surface text-on-surface font-body-md text-body-md antialiased min-h-screen flex flex-col selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopAppBar -->
+<header class="bg-surface/90 backdrop-blur-md text-primary font-headline-lg text-headline-lg docked full-width top-0 sticky z-50 shadow-[0_4px_20px_rgba(232,99,74,0.04)] flex justify-between items-center w-full px-margin-mobile md:px-margin-desktop py-4">
+<div class="font-headline-lg text-primary italic">Wandr</div>
+<div class="flex items-center gap-4">
+<button aria-label="Notifications" class="text-on-surface-variant hover:bg-surface-container-high transition-colors p-2 rounded-full flex items-center justify-center opacity-80">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<div class="w-8 h-8 rounded-full bg-surface-container-highest overflow-hidden border border-outline/10">
+<img alt="User profile avatar" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA6bdsbs0Xd3HHJvLTWt36rxgYLTNWCI1lNbTmyfr07sFkOubs8p5p7G0gliE-Twgi_j40nCwTPxvNePz4Av1lCwBAi8HbvjYA-mKTC_RLHRXhVJLvVrK2x9lE6ilG7Qsjwp69qYAdUj2ifLN40HBaN4nHbyO-ZaZd49DnjNxJuUZAl4lHSjXrOtZZyRL0VhYATy9WTLjjGmgg7SblwPFatKQclgMdbVUg-TOo4nfqUxzyr2hHfvBCqFEMVo-csv3sOBmbUwwNbNoM"/>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas - Empty State -->
+<main class="flex-grow flex flex-col items-center justify-center px-margin-mobile md:px-margin-desktop py-stack-lg mb-16 md:mb-0">
+<!-- Illustration Container -->
+<div class="w-full max-w-md aspect-square mb-stack-lg relative flex items-center justify-center overflow-hidden">
+<div class="absolute inset-0 bg-gradient-to-b from-transparent to-surface-container-low/50 rounded-full blur-3xl opacity-50"></div>
+<img alt="Soft minimalist line art of mountains" class="w-64 h-64 object-contain opacity-80 mix-blend-multiply z-10" data-alt="A soft, minimalist line art illustration of a mountain range. The style is delicate and editorial, featuring very thin, continuous lines in a warm charcoal gray against a pure white background. The composition is simple, evoking a sense of calm anticipation and the beginning of a journey. No color fills, strictly elegant vector-style contour drawing." src="https://lh3.googleusercontent.com/aida-public/AB6AXuClgVNbxTX0J8R9aZK_Mb097J4CpGP5m9Q83kWwnRrPEDmspwcIPg1b-m72CU9p0p6EgnxMGQo6AraXAyVZ7CTdmUthNnJoV7TB1EBKtMzK6KLTgF1jpveQureASI4MckXBsSTbIl1YO62bvLn0p6CVk9fbT3p3OKWDStlc2ThVU0vu5wUjSHLoFxOdKkTn_-sjLUzKAf4_rgPQvuhlEdrep-vKmH8IdMSefi-iTCn3HYOezFGkuLwCckyVdWJL9IRCEZZDsmN-DS4"/>
+</div>
+<!-- Typography -->
+<h1 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface text-center max-w-lg mb-stack-lg">
+            Your adventure begins with one destination.
+        </h1>
+<!-- Action Button -->
+<button class="bg-primary text-on-primary font-ui-medium text-ui-medium px-8 py-4 rounded-full shadow-[0_4px_20px_rgba(232,99,74,0.15)] hover:bg-surface-tint transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">add</span>
+            Add your first destination
+        </button>
+</main>
+<!-- BottomNavBar (Mobile Only based on rules, though instructions say "responsive pivot") -->
+<nav class="md:hidden bg-surface/95 backdrop-blur-lg fixed bottom-0 w-full z-50 rounded-t-xl shadow-[0_-4px_20px_rgba(232,99,74,0.04)] flex justify-around items-center h-16 px-4">
+<!-- Explore (Inactive) -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all flex-1 py-2" href="#">
+<span class="material-symbols-outlined mb-1">explore</span>
+<span class="font-label-mono text-label-mono uppercase">Explore</span>
+</a>
+<!-- Journal (Inactive) -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all flex-1 py-2" href="#">
+<span class="material-symbols-outlined mb-1">auto_stories</span>
+<span class="font-label-mono text-label-mono uppercase">Journal</span>
+</a>
+<!-- Itinerary (Active - Semantic Mapping to 'adding a destination') -->
+<a class="flex flex-col items-center justify-center text-primary bg-primary-container/10 rounded-full py-1 px-4 scale-95 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined mb-1" style="font-variation-settings: 'FILL' 1;">map</span>
+<span class="font-label-mono text-label-mono uppercase">Itinerary</span>
+</a>
+<!-- Profile (Inactive) -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all flex-1 py-2" href="#">
+<span class="material-symbols-outlined mb-1">person</span>
+<span class="font-label-mono text-label-mono uppercase">Profile</span>
+</a>
+</nav>
+</body></html>

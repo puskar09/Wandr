@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Wandr - Sign In</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&amp;family=Playfair+Display:ital,wght@0,600;0,700;1,600&amp;family=Space+Mono:ital,wght@0,400;0,700;1,400&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-error": "#ffffff",
+                      "on-tertiary": "#ffffff",
+                      "tertiary-container": "#737573",
+                      "secondary-fixed": "#d8e2ff",
+                      "on-background": "#1c1b1b",
+                      "surface-container-low": "#f6f3f2",
+                      "on-secondary": "#ffffff",
+                      "on-primary-container": "#fffbff",
+                      "on-surface-variant": "#58413d",
+                      "outline-variant": "#dfbfb9",
+                      "primary-fixed-dim": "#ffb4a5",
+                      "on-primary-fixed": "#3f0400",
+                      "on-surface": "#1c1b1b",
+                      "surface-bright": "#fcf9f8",
+                      "secondary-container": "#2170e4",
+                      "on-secondary-container": "#fefcff",
+                      "on-tertiary-fixed": "#1a1c1b",
+                      "on-primary-fixed-variant": "#881e0c",
+                      "tertiary-fixed": "#e2e3e1",
+                      "on-tertiary-container": "#fdfdfb",
+                      "surface": "#fcf9f8",
+                      "surface-variant": "#e5e2e1",
+                      "on-secondary-fixed": "#001a42",
+                      "secondary-fixed-dim": "#adc6ff",
+                      "surface-container": "#f0edec",
+                      "inverse-surface": "#313030",
+                      "tertiary-fixed-dim": "#c6c7c5",
+                      "secondary": "#0058be",
+                      "error-container": "#ffdad6",
+                      "on-tertiary-fixed-variant": "#454746",
+                      "tertiary": "#5b5c5b",
+                      "primary-fixed": "#ffdad3",
+                      "background": "#fcf9f8",
+                      "inverse-primary": "#ffb4a5",
+                      "surface-tint": "#aa3621",
+                      "on-primary": "#ffffff",
+                      "surface-dim": "#dcd9d9",
+                      "on-secondary-fixed-variant": "#004395",
+                      "surface-container-high": "#ebe7e7",
+                      "outline": "#8c716c",
+                      "surface-container-highest": "#e5e2e1",
+                      "on-error-container": "#93000a",
+                      "surface-container-lowest": "#ffffff",
+                      "inverse-on-surface": "#f3f0ef",
+                      "primary-container": "#c84c35",
+                      "error": "#ba1a1a",
+                      "primary": "#a6341f"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "margin-desktop": "64px",
+                      "margin-mobile": "20px",
+                      "stack-md": "16px",
+                      "unit": "4px",
+                      "gutter": "24px",
+                      "stack-sm": "8px",
+                      "stack-lg": "32px"
+              },
+              "fontFamily": {
+                      "body-lg": [
+                              "Geist"
+                      ],
+                      "body-md": [
+                              "Geist"
+                      ],
+                      "headline-lg": [
+                              "Playfair Display"
+                      ],
+                      "ui-medium": [
+                              "Geist"
+                      ],
+                      "headline-lg-mobile": [
+                              "Playfair Display"
+                      ],
+                      "display-lg": [
+                              "Playfair Display"
+                      ],
+                      "label-mono": [
+                              "Space Mono"
+                      ]
+              },
+              "fontSize": {
+                      "body-lg": [
+                              "18px",
+                              {
+                                      "lineHeight": "1.6",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "1.5",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-lg": [
+                              "32px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "ui-medium": [
+                              "14px",
+                              {
+                                      "lineHeight": "1",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "headline-lg-mobile": [
+                              "28px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "display-lg": [
+                              "48px",
+                              {
+                                      "lineHeight": "1.1",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "label-mono": [
+                              "12px",
+                              {
+                                      "lineHeight": "1",
+                                      "letterSpacing": "0.05em",
+                                      "fontWeight": "400"
+                              }
+                      ]
+              }
+            },
+          }
+        }
+    </script>
+<style>
+        /* Custom styles for Material Symbols */
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        
+        /* Remove default input styling for the minimalist look */
+        input[type="email"],
+        input[type="password"] {
+            box-shadow: none !important;
+        }
+    </style>
+</head>
+<body class="bg-surface-bright min-h-screen flex items-center justify-center p-margin-mobile md:p-margin-desktop text-on-surface antialiased selection:bg-primary/20 selection:text-primary">
+<!-- Canvas (Auth Screen - Nav Suppressed) -->
+<main class="w-full max-w-sm flex flex-col items-center">
+<!-- Brand Header -->
+<div class="flex flex-col items-center mb-stack-lg">
+<h1 class="font-headline-lg text-headline-lg text-primary italic mb-unit">Wandr</h1>
+<p class="font-body-md text-body-md text-on-surface-variant text-center">Your journey starts here</p>
+</div>
+<!-- Authentication Form -->
+<form class="w-full flex flex-col gap-stack-md">
+<!-- Email Input -->
+<div class="flex flex-col gap-stack-sm w-full group relative">
+<label class="font-label-mono text-label-mono uppercase text-on-surface-variant tracking-wider transition-colors group-focus-within:text-primary" for="email">Email</label>
+<input class="bg-transparent border-0 border-b border-outline/30 px-0 py-2 font-body-md text-body-md text-on-surface focus:ring-0 focus:border-primary transition-colors placeholder:text-on-surface-variant/40" id="email" placeholder="Enter your email" required="" type="email"/>
+</div>
+<!-- Password Input -->
+<div class="flex flex-col gap-stack-sm w-full group relative mt-stack-sm">
+<div class="flex justify-between items-center">
+<label class="font-label-mono text-label-mono uppercase text-on-surface-variant tracking-wider transition-colors group-focus-within:text-primary" for="password">Password</label>
+<a class="font-ui-medium text-ui-medium text-primary/80 hover:text-primary transition-colors" href="#">Forgot?</a>
+</div>
+<input class="bg-transparent border-0 border-b border-outline/30 px-0 py-2 font-body-md text-body-md text-on-surface focus:ring-0 focus:border-primary transition-colors placeholder:text-on-surface-variant/40 tracking-widest" id="password" placeholder="••••••••" required="" type="password"/>
+</div>
+<!-- Primary Action Button -->
+<button class="mt-stack-md w-full bg-primary text-on-primary font-ui-medium text-ui-medium py-4 rounded-DEFAULT hover:bg-primary-container transition-all active:scale-[0.98] shadow-[0_4px_20px_rgba(232,99,74,0.04)] flex items-center justify-center gap-2" type="submit">
+<span>Continue</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</form>
+<!-- Secondary Action (Switch Mode) -->
+<div class="mt-stack-lg text-center">
+<p class="font-body-md text-body-md text-on-surface-variant">
+                New to Wandr? 
+                <a class="font-ui-medium text-ui-medium text-primary hover:text-primary-container transition-colors ml-1" href="#">Create an account</a>
+</p>
+</div>
+</main>
+</body></html>

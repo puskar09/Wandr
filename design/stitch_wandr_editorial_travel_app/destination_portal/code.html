@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Wandr - Kyoto Portal</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&amp;family=Playfair+Display:ital,wght@0,400..900;1,400..900&amp;family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-error": "#ffffff",
+                      "on-tertiary": "#ffffff",
+                      "tertiary-container": "#737573",
+                      "secondary-fixed": "#d8e2ff",
+                      "on-background": "#1c1b1b",
+                      "surface-container-low": "#f6f3f2",
+                      "on-secondary": "#ffffff",
+                      "on-primary-container": "#fffbff",
+                      "on-surface-variant": "#58413d",
+                      "outline-variant": "#dfbfb9",
+                      "primary-fixed-dim": "#ffb4a5",
+                      "on-primary-fixed": "#3f0400",
+                      "on-surface": "#1c1b1b",
+                      "surface-bright": "#fcf9f8",
+                      "secondary-container": "#2170e4",
+                      "on-secondary-container": "#fefcff",
+                      "on-tertiary-fixed": "#1a1c1b",
+                      "on-primary-fixed-variant": "#881e0c",
+                      "tertiary-fixed": "#e2e3e1",
+                      "on-tertiary-container": "#fdfdfb",
+                      "surface": "#fcf9f8",
+                      "surface-variant": "#e5e2e1",
+                      "on-secondary-fixed": "#001a42",
+                      "secondary-fixed-dim": "#adc6ff",
+                      "surface-container": "#f0edec",
+                      "inverse-surface": "#313030",
+                      "tertiary-fixed-dim": "#c6c7c5",
+                      "secondary": "#0058be",
+                      "error-container": "#ffdad6",
+                      "on-tertiary-fixed-variant": "#454746",
+                      "tertiary": "#5b5c5b",
+                      "primary-fixed": "#ffdad3",
+                      "background": "#fcf9f8",
+                      "inverse-primary": "#ffb4a5",
+                      "surface-tint": "#aa3621",
+                      "on-primary": "#ffffff",
+                      "surface-dim": "#dcd9d9",
+                      "on-secondary-fixed-variant": "#004395",
+                      "surface-container-high": "#ebe7e7",
+                      "outline": "#8c716c",
+                      "surface-container-highest": "#e5e2e1",
+                      "on-error-container": "#93000a",
+                      "surface-container-lowest": "#ffffff",
+                      "inverse-on-surface": "#f3f0ef",
+                      "primary-container": "#c84c35",
+                      "error": "#ba1a1a",
+                      "primary": "#a6341f"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "margin-desktop": "64px",
+                      "margin-mobile": "20px",
+                      "stack-md": "16px",
+                      "unit": "4px",
+                      "gutter": "24px",
+                      "stack-sm": "8px",
+                      "stack-lg": "32px"
+              },
+              "fontFamily": {
+                      "body-lg": [
+                              "Geist"
+                      ],
+                      "body-md": [
+                              "Geist"
+                      ],
+                      "headline-lg": [
+                              "Playfair Display"
+                      ],
+                      "ui-medium": [
+                              "Geist"
+                      ],
+                      "headline-lg-mobile": [
+                              "Playfair Display"
+                      ],
+                      "display-lg": [
+                              "Playfair Display"
+                      ],
+                      "label-mono": [
+                              "Space Mono"
+                      ]
+              },
+              "fontSize": {
+                      "body-lg": [
+                              "18px",
+                              {
+                                      "lineHeight": "1.6",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "1.5",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-lg": [
+                              "32px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "ui-medium": [
+                              "14px",
+                              {
+                                      "lineHeight": "1",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "headline-lg-mobile": [
+                              "28px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "display-lg": [
+                              "48px",
+                              {
+                                      "lineHeight": "1.1",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "label-mono": [
+                              "12px",
+                              {
+                                      "lineHeight": "1",
+                                      "letterSpacing": "0.05em",
+                                      "fontWeight": "400"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+      </script>
+<style>
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(156, 163, 175, 0.2);
+        }
+        .soft-shadow {
+            box-shadow: 0 4px 20px rgba(232, 99, 74, 0.04);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen flex flex-col relative pb-20 md:pb-0">
+<!-- TopAppBar: Destination Context (Task-focused sub-page, no global nav here, just back) -->
+<header class="fixed top-0 w-full z-50 glass-panel flex justify-between items-center px-margin-mobile md:px-margin-desktop py-4 shadow-[0_4px_20px_rgba(232,99,74,0.04)]">
+<button class="flex items-center gap-2 text-on-surface hover:text-primary transition-colors">
+<span class="material-symbols-outlined">arrow_back</span>
+<span class="font-label-mono text-label-mono uppercase hidden md:inline">Back to Explore</span>
+</button>
+<div class="font-headline-lg text-headline-lg text-primary italic">Wandr</div>
+<div class="flex gap-4">
+<button class="text-on-surface hover:text-primary transition-colors">
+<span class="material-symbols-outlined">more_horiz</span>
+</button>
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="flex-grow w-full">
+<!-- Hero Section -->
+<section class="relative h-[409px] md:h-[512px] w-full mt-16 md:mt-20">
+<img alt="Kyoto Landscape" class="w-full h-full object-cover" data-alt="A breathtaking, cinematic photograph of Kyoto, Japan during golden hour. Ancient wooden temples nestle amongst vibrant, lush green bamboo forests and meticulously raked zen gardens. The lighting is soft and warm, casting long elegant shadows, evoking a sense of profound peace and timeless editorial beauty. The aesthetic is high-end travel magazine, balancing natural textures with ordered calm." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCVSit8Ee2J_YbV5_M5pk63Rkqlqrjv71UKPeuKb-WeuPiDoCDj6ZfeZmsRvTRqbJyzCNOWFop1nBrHHM9bXqiO8PluxbIIdPDwh3uFvC2bNtwnG_mhfSOpzA55kM_0fD_IM84fzLMVFZFfhAV0tTtUqgYIxCPHoXUOnAdKZTte26sqyy6qc8dawBtvyuPHyxUSmyhGXI0nxzZi9sHKSTWhK0NiYtasqaN69f6LobQb9khXaDPqPkONguv4DjFVDavubpN9ZEU40pM"/>
+<!-- Gradient Overlay -->
+<div class="absolute inset-0 bg-gradient-to-t from-background via-background/20 to-transparent"></div>
+<!-- Hero Content -->
+<div class="absolute bottom-0 left-0 w-full px-margin-mobile md:px-margin-desktop pb-stack-lg z-10 flex flex-col items-start">
+<div class="inline-flex items-center gap-2 bg-surface/90 backdrop-blur-sm px-3 py-1 rounded-full mb-stack-sm border border-outline/10">
+<span class="material-symbols-outlined text-[14px] text-secondary">verified</span>
+<span class="font-label-mono text-label-mono text-secondary uppercase tracking-wider">Planned Trip</span>
+</div>
+<h1 class="font-display-lg text-display-lg text-on-background mb-unit">Kyoto, Japan</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">calendar_today</span>
+                    Oct 12 - Oct 24
+                 </p>
+</div>
+</section>
+<!-- Container for Tabs and Content -->
+<div class="px-margin-mobile md:px-margin-desktop py-stack-lg max-w-7xl mx-auto w-full">
+<!-- In-Page Tab Navigation (Destination Specific) -->
+<div class="flex items-center gap-gutter border-b border-outline/20 pb-4 mb-stack-lg overflow-x-auto scrollbar-hide">
+<button class="relative font-ui-medium text-ui-medium text-primary pb-4 whitespace-nowrap">
+                    Journal
+                    <span class="absolute bottom-[-16px] left-0 w-full h-[2px] bg-primary rounded-full"></span>
+</button>
+<button class="relative font-ui-medium text-ui-medium text-on-surface-variant hover:text-on-surface transition-colors pb-4 whitespace-nowrap">
+                    Itinerary
+                </button>
+<button class="relative font-ui-medium text-ui-medium text-on-surface-variant hover:text-on-surface transition-colors pb-4 whitespace-nowrap">
+                    Transport
+                </button>
+<button class="relative font-ui-medium text-ui-medium text-on-surface-variant hover:text-on-surface transition-colors pb-4 whitespace-nowrap">
+                    Memories
+                </button>
+</div>
+<!-- Journal Content (Bento/Masonry feel) -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter">
+<!-- Timeline Column -->
+<div class="md:col-span-8 flex flex-col gap-stack-lg">
+<!-- Entry 1 -->
+<article class="bg-surface rounded-xl p-stack-md border border-outline/10 soft-shadow group hover:border-outline-variant transition-all">
+<div class="flex gap-4 items-start">
+<div class="flex-shrink-0 flex flex-col items-center pt-2">
+<div class="w-2 h-2 rounded-full bg-secondary mb-2"></div>
+<div class="w-px h-full bg-outline/20 min-h-[40px]"></div>
+</div>
+<div class="flex-grow">
+<div class="flex justify-between items-center mb-stack-sm">
+<h3 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface">Arrival at Ryokan</h3>
+<span class="font-label-mono text-label-mono text-on-surface-variant uppercase">Oct 12, 14:00</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mb-stack-md leading-relaxed">
+                                    The transition from the bullet train to the quiet streets of Higashiyama was abrupt and magical. Checked into a traditional Ryokan. The smell of tatami mats and the meticulous arrangement of the tokonoma alcove set an immediate tone of ordered calm.
+                                </p>
+<!-- Photo Grid inside entry -->
+<div class="grid grid-cols-2 gap-2 h-48 rounded-lg overflow-hidden">
+<img alt="Ryokan Interior" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" data-alt="A minimalist, highly detailed shot of a traditional Japanese ryokan interior. Soft, diffused daylight filters through shoji screens, illuminating pristine tatami mats. The aesthetic is clean, structured, and serene, capturing the essence of 'ordered calm' inherent in high-end travel photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBkz4zrFotZakRb6AyrplSQHEMLtXf2qIfWZCq8y9Pw9k89eHjL_lBUfqKONm78JEoGy9dEmuVyPhwJq5QQUyDd6oOz6bBRvys3x_Nt-jO9y0JDDR7pBMj7z1vzU5nqQ0wZo6ILq7wfIb5LdFriveQEt1r3aZ9FRuenZsr_PoaZx_Mdfy8U2mUtHv1Z4seU4SA8guctKM2IhKULkovHLYPA5HGYJl_GRUgzqm7gBZ7iURjhSFYlwBHJzzcNbblKDXF2cmo3rMAIcm4"/>
+<img alt="Matcha Tea" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" data-alt="A close-up, editorial style photograph of a delicate matcha tea set resting on a dark wooden table. The lighting highlights the textures of the ceramic bowl and the vibrant green of the powdered tea. The mood is contemplative and refined, typical of a premium lifestyle magazine." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDvl9hKuImmlgFGz0c2UhzTY_ggRZFxgk19F-cuoTwzmKURQv2UvApj2TNC_Fhw59wJBWnknbYi1Ewp1SuTQmbbiXJmCk-xsa2nlwLE8hbwHdlEzgQeLq9IIBOrb3esr1r0gH_BTfpTYONXHI99_z7d9lJRVq7YnQ_M_clSp-MagNde11lYzc4SV6aj3pJpSytrP4vvOu0RnyXYoZbnkLDMtx-NtDCa3240Lt_Prub4rHGpjQyrdLLu6D-nCals1sgkmjAsd0Ddl0U"/>
+</div>
+<div class="mt-4 flex gap-2">
+<span class="inline-flex items-center px-2 py-1 bg-surface-container rounded font-label-mono text-[10px] text-tertiary uppercase border border-outline/10">Accommodation</span>
+<span class="inline-flex items-center px-2 py-1 bg-surface-container rounded font-label-mono text-[10px] text-tertiary uppercase border border-outline/10">Higashiyama</span>
+</div>
+</div>
+</div>
+</article>
+<!-- Entry 2 -->
+<article class="bg-surface rounded-xl p-stack-md border border-outline/10 soft-shadow group hover:border-outline-variant transition-all">
+<div class="flex gap-4 items-start">
+<div class="flex-shrink-0 flex flex-col items-center pt-2">
+<div class="w-2 h-2 rounded-full bg-secondary mb-2"></div>
+<div class="w-px h-full bg-outline/20 min-h-[40px] opacity-0"></div> <!-- Last item, hide line -->
+</div>
+<div class="flex-grow">
+<div class="flex justify-between items-center mb-stack-sm">
+<h3 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface">Evening in Gion</h3>
+<span class="font-label-mono text-label-mono text-on-surface-variant uppercase">Oct 12, 19:30</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mb-stack-md leading-relaxed">
+                                    Wandered through the lantern-lit alleys of Gion. The architecture here demands a slower pace. Stopped by a small izakaya hidden behind a noren curtain. The contrast between the dark wood exteriors and the warm, lively interiors is striking.
+                                </p>
+<div class="h-64 rounded-lg overflow-hidden">
+<img alt="Gion at night" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500" data-alt="A moody, cinematic street photography shot of the Gion district in Kyoto at night. Traditional wooden machiya houses line a narrow stone-paved street, illuminated by the warm, amber glow of paper lanterns. Deep shadows contrast with the warm light, creating a mysterious and highly atmospheric editorial scene." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAA1nMfFh6IlBBF-_-Wt0KL5NuGgPDu7o0tprLLK9UPAsvKG5sJbx-YdRIw0l5AqJHLKRlGLhOQwKuZH1SvfZ9GQMyf-SeXEaOnlDIokM6OkdlKjHXAz7mnntv0rra_gZompa7l_5BWwnZyj_nQVqFTO_eXVGkInsmNdGdFDKTOZgO77RM8QqMC6pVu_ygeRy-2sPU-Z1GD_VZ_PGa1sIDAjOJi5joh7bJH-9LpmJvzdqYvyFaJ9h1F4hrKE2oR-ijQ6OIiTntspiU"/>
+</div>
+</div>
+</div>
+</article>
+</div>
+<!-- Sidebar (Functional/Contextual) -->
+<aside class="md:col-span-4 flex flex-col gap-stack-lg">
+<!-- Quick Action Card -->
+<div class="bg-surface-bright border border-outline/10 rounded-xl p-stack-md soft-shadow">
+<h4 class="font-ui-medium text-ui-medium text-on-surface mb-stack-sm">Quick Add</h4>
+<div class="grid grid-cols-2 gap-2">
+<button class="flex flex-col items-center justify-center p-3 rounded-lg border border-outline/10 bg-surface hover:bg-surface-container-high transition-colors text-secondary">
+<span class="material-symbols-outlined mb-1">edit_note</span>
+<span class="font-label-mono text-label-mono uppercase">Note</span>
+</button>
+<button class="flex flex-col items-center justify-center p-3 rounded-lg border border-outline/10 bg-surface hover:bg-surface-container-high transition-colors text-secondary">
+<span class="material-symbols-outlined mb-1">photo_camera</span>
+<span class="font-label-mono text-label-mono uppercase">Photo</span>
+</button>
+</div>
+</div>
+<!-- Meta Data Card -->
+<div class="bg-surface border border-outline/10 rounded-xl p-stack-md soft-shadow">
+<h4 class="font-headline-lg-mobile text-[20px] text-on-surface mb-stack-md">Trip Overview</h4>
+<div class="space-y-4">
+<div class="flex justify-between items-center border-b border-outline/10 pb-2">
+<span class="font-body-md text-body-md text-on-surface-variant flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">sunny</span>
+                                    Weather
+                                </span>
+<span class="font-label-mono text-label-mono text-on-surface">18°C / Clear</span>
+</div>
+<div class="flex justify-between items-center border-b border-outline/10 pb-2">
+<span class="font-body-md text-body-md text-on-surface-variant flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">payments</span>
+                                    Currency
+                                </span>
+<span class="font-label-mono text-label-mono text-on-surface">¥ JPY</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="font-body-md text-body-md text-on-surface-variant flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">schedule</span>
+                                    Timezone
+                                </span>
+<span class="font-label-mono text-label-mono text-on-surface">JST (GMT+9)</span>
+</div>
+</div>
+</div>
+<!-- Map Thumbnail -->
+<div class="rounded-xl overflow-hidden border border-outline/10 h-48 soft-shadow relative group">
+<img alt="Map of Kyoto" class="w-full h-full object-cover" data-alt="A stylized, top-down view of a map showing Kyoto's grid-like streets and the curving Kamo River. The map is rendered in a minimalist, muted color palette with soft creams, light greys, and subtle terracotta accents, fitting perfectly into a clean, modern interface design. It feels like a premium, custom cartography piece." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDfXLfbtYOs6Mfv7yybj6kgFipzVfikaLAw9DPVjsBa-2yRzVyrB4Bs7uJnYP4VAQEHk1l4gRuAIkk7NJyHMGo7EiMSYPlMzPzUXHhCDFAtjTiSM1KVtqY2RpgO9UsXVk-CQJnZWghrBkdDCAAR7_fbw-AtVYi_uejRKuKFB3RbCja1CAJhyeRqSk0VvLXJrQXiGrQQlUg2DBBkdqJ6zs_fN0Lwu1ASy3UQo00CYwVQdtlsd4Mr_M6Th44txf5wuvudPuraNuhVkVE"/>
+<div class="absolute inset-0 bg-black/10 group-hover:bg-black/20 transition-colors flex items-center justify-center">
+<button class="bg-surface/90 backdrop-blur text-on-surface font-ui-medium text-ui-medium px-4 py-2 rounded-full shadow-sm hover:text-secondary transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">map</span>
+                                View Map
+                            </button>
+</div>
+</div>
+</aside>
+</div>
+</div>
+</main>
+</body></html>

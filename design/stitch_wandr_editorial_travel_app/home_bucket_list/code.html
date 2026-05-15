@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Wandr - Home / Bucket List</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&amp;family=Playfair+Display:ital,wght@0,600;0,700;1,600&amp;family=Space+Mono:wght@400&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-error": "#ffffff",
+                    "on-tertiary": "#ffffff",
+                    "tertiary-container": "#737573",
+                    "secondary-fixed": "#d8e2ff",
+                    "on-background": "#1c1b1b",
+                    "surface-container-low": "#f6f3f2",
+                    "on-secondary": "#ffffff",
+                    "on-primary-container": "#fffbff",
+                    "on-surface-variant": "#58413d",
+                    "outline-variant": "#dfbfb9",
+                    "primary-fixed-dim": "#ffb4a5",
+                    "on-primary-fixed": "#3f0400",
+                    "on-surface": "#1c1b1b",
+                    "surface-bright": "#fcf9f8",
+                    "secondary-container": "#2170e4",
+                    "on-secondary-container": "#fefcff",
+                    "on-tertiary-fixed": "#1a1c1b",
+                    "on-primary-fixed-variant": "#881e0c",
+                    "tertiary-fixed": "#e2e3e1",
+                    "on-tertiary-container": "#fdfdfb",
+                    "surface": "#fcf9f8",
+                    "surface-variant": "#e5e2e1",
+                    "on-secondary-fixed": "#001a42",
+                    "secondary-fixed-dim": "#adc6ff",
+                    "surface-container": "#f0edec",
+                    "inverse-surface": "#313030",
+                    "tertiary-fixed-dim": "#c6c7c5",
+                    "secondary": "#0058be",
+                    "error-container": "#ffdad6",
+                    "on-tertiary-fixed-variant": "#454746",
+                    "tertiary": "#5b5c5b",
+                    "primary-fixed": "#ffdad3",
+                    "background": "#fcf9f8",
+                    "inverse-primary": "#ffb4a5",
+                    "surface-tint": "#aa3621",
+                    "on-primary": "#ffffff",
+                    "surface-dim": "#dcd9d9",
+                    "on-secondary-fixed-variant": "#004395",
+                    "surface-container-high": "#ebe7e7",
+                    "outline": "#8c716c",
+                    "surface-container-highest": "#e5e2e1",
+                    "on-error-container": "#93000a",
+                    "surface-container-lowest": "#ffffff",
+                    "inverse-on-surface": "#f3f0ef",
+                    "primary-container": "#c84c35",
+                    "error": "#ba1a1a",
+                    "primary": "#a6341f"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "margin-desktop": "64px",
+                    "margin-mobile": "20px",
+                    "stack-md": "16px",
+                    "unit": "4px",
+                    "gutter": "24px",
+                    "stack-sm": "8px",
+                    "stack-lg": "32px"
+            },
+            "fontFamily": {
+                    "body-lg": ["Geist"],
+                    "body-md": ["Geist"],
+                    "headline-lg": ["Playfair Display"],
+                    "ui-medium": ["Geist"],
+                    "headline-lg-mobile": ["Playfair Display"],
+                    "display-lg": ["Playfair Display"],
+                    "label-mono": ["Space Mono"]
+            },
+            "fontSize": {
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                    "headline-lg": ["32px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                    "ui-medium": ["14px", {"lineHeight": "1", "fontWeight": "500"}],
+                    "headline-lg-mobile": ["28px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                    "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "label-mono": ["12px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "400"}]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        .masonry {
+            column-count: 1;
+            column-gap: 24px;
+        }
+        @media (min-width: 768px) {
+            .masonry {
+                column-count: 2;
+            }
+        }
+        @media (min-width: 1024px) {
+            .masonry {
+                column-count: 3;
+            }
+        }
+        .masonry-item {
+            break-inside: avoid;
+            margin-bottom: 24px;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen flex flex-col antialiased selection:bg-primary-container selection:text-on-primary-container pb-20 md:pb-0">
+<!-- TopAppBar -->
+<header class="bg-surface/90 dark:bg-surface-dim/90 backdrop-blur-md text-primary dark:text-primary-fixed-dim docked full-width top-0 sticky z-50 border-b border-outline/10 shadow-[0_4px_20px_rgba(232,99,74,0.04)]">
+<div class="flex justify-between items-center w-full px-margin-mobile md:px-margin-desktop py-4">
+<h1 class="font-headline-lg text-headline-lg font-headline-lg text-primary dark:text-primary-fixed-dim italic">Wandr</h1>
+<!-- Desktop Navigation (Hidden on Mobile) -->
+<nav class="hidden md:flex gap-8 items-center">
+<a class="text-primary font-semibold hover:bg-surface-container-high transition-colors px-3 py-2 rounded-lg opacity-80 transition-opacity" href="#">Explore</a>
+<a class="text-on-surface-variant hover:bg-surface-container-high transition-colors px-3 py-2 rounded-lg" href="#">Journal</a>
+<a class="text-on-surface-variant hover:bg-surface-container-high transition-colors px-3 py-2 rounded-lg" href="#">Itinerary</a>
+<a class="text-on-surface-variant hover:bg-surface-container-high transition-colors px-3 py-2 rounded-lg" href="#">Profile</a>
+</nav>
+<div class="flex items-center gap-4">
+<button class="hover:bg-surface-container-high transition-colors p-2 rounded-full text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<div class="w-10 h-10 rounded-full overflow-hidden border border-outline/20">
+<img alt="User profile avatar" class="w-full h-full object-cover" data-alt="A close up portrait of a young woman with natural makeup, bathed in soft, warm natural light. The aesthetic is clean, minimalist, and editorial, perfectly suited for a premium application profile picture. The background is slightly out of focus and warmly toned, seamlessly integrating with a light mode color palette of warm whites and subtle terracotta accents." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBL0vlxi7YkYEsyy1FdPoXGLXzvCMGXX51vkFccXlDgeKqO8J6hcxBYFX_ZZc0pCj0CGkGCCzhMER9HIwNVusOqukjSQk18g9-X4qu42cpGQ-nc4AAusqNgpnarIzEeQUcHqaXTRW2CkCC0Gkg8F-5_CtLs5emz9qDjqvIVB7QmNp7IVMGaC0i8NieuwcDYv2E4y9vxBMGc7r3R-B9nQddMJr5aD9o2Xgb525WI6lY8VZyNL1s90pBgNo-hyPZu3ughJDiXRX20wGg"/>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-grow px-margin-mobile md:px-margin-desktop py-stack-lg max-w-7xl mx-auto w-full">
+<!-- Hero Section -->
+<section class="mb-12 md:mb-16">
+<h2 class="font-display-lg text-display-lg italic text-on-background mb-4">Where next?</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">Curate your travel aspirations, organize your upcoming journeys, and document your memories in a single, beautifully designed space.</p>
+</section>
+<!-- Masonry Grid -->
+<div class="masonry">
+<!-- Card 1 -->
+<div class="masonry-item">
+<div class="relative rounded-xl overflow-hidden shadow-[0_4px_20px_rgba(232,99,74,0.04)] group cursor-pointer group">
+<div class="absolute inset-0 bg-black/20 group-hover:bg-black/30 transition-colors z-10"></div>
+<img alt="Paris" class="w-full h-auto object-cover transition-transform duration-700 group-hover:scale-105" data-alt="A sweeping, cinematic view of the Eiffel Tower in Paris during a soft, warm sunset. The sky is painted in delicate shades of peach and light blue, fitting a minimalist-editorial aesthetic. The lighting is diffused and atmospheric, evoking a sense of calm intentional travel and high-end magazine photography. The overall tone aligns with a light mode UI featuring terracotta accents." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBh5nL4t5GtAnsdiS5ahTUNrGrkUWOeRVzKft0cwcOwKlYHN959BxfwfOJJDOTi5MCMf1mQsb4kzNJGn-LyEytcJihTu0bW_oKMOpG_AGXHd62qKDHaseFoHm8TFsIbvLlJmSVCfr_evouy6SdVzVULgUAZq-k84vu8cJgnkDN9A_bt-XxnVWqmSb89IJ44Ca1JKmiPBP1VEO3HWQZDknLFKRhXDKbHXWNFNio1lxDoeriNUUsB9p06-psv6Af9hN4fYI55u_fR3qY"/>
+<div class="absolute top-4 left-4 z-20">
+<span class="inline-flex items-center px-3 py-1 rounded-full bg-primary-container/90 backdrop-blur-sm font-label-mono text-label-mono uppercase text-on-primary-container border border-white/10">Planning</span>
+</div>
+<div class="absolute bottom-6 left-6 z-20">
+<h3 class="font-headline-lg text-headline-lg text-white">Paris</h3>
+<p class="font-body-md text-body-md text-white/90 mt-1">France</p>
+</div>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="masonry-item">
+<div class="relative rounded-xl overflow-hidden shadow-[0_4px_20px_rgba(232,99,74,0.04)] group cursor-pointer">
+<div class="absolute inset-0 bg-black/20 group-hover:bg-black/30 transition-colors z-10"></div>
+<img alt="Kyoto" class="w-full h-auto object-cover transition-transform duration-700 group-hover:scale-105" data-alt="A serene, minimalist composition of a traditional Japanese temple in Kyoto, surrounded by lush, vibrant green bamboo and subtle hints of autumn foliage. The scene is illuminated by soft, diffused daylight that enhances the organic, peaceful mood. The image feels like an archival digital keepsake from a premium travel magazine, complementing a light mode, structured design system." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC3YBnPZLvj6gp6KrePGSrV_xFmfr6lDXbtqBPRaDxz3RyTuYq21dbykLWM9l04gUkLlWrHhVFNfcUJ1Angn5cDn9Gk8rxueF7zBA4pfA07u38ukMST5aTAFXaGMcU_MJ1S4T7EK5QLXFoHTo-NvUOtXAnAxRWE_EtIbEHx04zK-YJzqj7CKci1PO-dbbBEUV7SntDhOmxO46RfWEMrUEvdpTmB54dsx0Dxgf2c7R4_l5s8MLg3gxPye1jJZSMZZjcpX-UICiPoV9c"/>
+<div class="absolute top-4 left-4 z-20">
+<span class="inline-flex items-center px-3 py-1 rounded-full bg-secondary-container/90 backdrop-blur-sm font-label-mono text-label-mono uppercase text-on-secondary-container border border-white/10">Dreaming</span>
+</div>
+<div class="absolute bottom-6 left-6 z-20">
+<h3 class="font-headline-lg text-headline-lg text-white">Kyoto</h3>
+<p class="font-body-md text-body-md text-white/90 mt-1">Japan</p>
+</div>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="masonry-item">
+<div class="relative rounded-xl overflow-hidden shadow-[0_4px_20px_rgba(232,99,74,0.04)] group cursor-pointer">
+<div class="absolute inset-0 bg-black/20 group-hover:bg-black/30 transition-colors z-10"></div>
+<img alt="Dubai" class="w-full h-auto object-cover transition-transform duration-700 group-hover:scale-105" data-alt="A sleek, modern perspective of the Dubai skyline piercing through a low-hanging morning mist. The towering architecture is bathed in clean, bright morning light, emphasizing a high-contrast, minimalist editorial style. The scene feels structured yet expansive, perfectly suited for an intentional traveler's bucket list in a light-themed, premium interface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCKxwRUpt7PoI-zOvV4sdsk0ri6SyLcwEq_d4uyU6PSGVKhswPo9eaMO63MfVeOnlyaTWOPIOT3ajYBYz3xyMJktVPVV_GZUzFClpGmkzPhLoetx-kP8eJm1QIxHWm1UpI8cKTi_l0y5ksKwZHo1FlEh8EuuKhEoaSspQAZ4Da6wq_zRKyEsm1z3j9Pgm-CNITPchTnemOUEjZegEjpJ3g8vNsWyUqiRwfVd2WYk8Llg7kpOngt5q_EfWwitGu-JgxNt1yb-O_maRQ"/>
+<div class="absolute top-4 left-4 z-20">
+<span class="inline-flex items-center px-3 py-1 rounded-full bg-surface/90 backdrop-blur-sm font-label-mono text-label-mono uppercase text-on-surface border border-outline/10 shadow-sm">Been There</span>
+</div>
+<div class="absolute bottom-6 left-6 z-20">
+<h3 class="font-headline-lg text-headline-lg text-white">Dubai</h3>
+<p class="font-body-md text-body-md text-white/90 mt-1">UAE</p>
+</div>
+</div>
+</div>
+<!-- Card 4 -->
+<div class="masonry-item">
+<div class="relative rounded-xl overflow-hidden shadow-[0_4px_20px_rgba(232,99,74,0.04)] group cursor-pointer">
+<div class="absolute inset-0 bg-black/20 group-hover:bg-black/30 transition-colors z-10"></div>
+<img alt="Santorini" class="w-full h-auto object-cover transition-transform duration-700 group-hover:scale-105" data-alt="A breathtaking view of the iconic white-washed architecture and blue domes of Santorini, Greece, set against the sparkling azure Aegean Sea. The bright Mediterranean sunlight creates crisp, clean shadows, reinforcing a light mode, spacious design aesthetic. The image captures the emotional warmth of a high-end travel diary, appealing to an intentional, organized traveler." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA4JzLjFkRgENyBzzZzHPNffv129vNwURxQECeHPJW66r1luEoL0YsewQBumUKnzKs4esvA-18FhZET7hNXLB7CsZ-iXPRq8UnzqPvyXX5cReJK2UfHvFqrIrqk4Wt54xLiCb90-ZWULxiWer2Ooo4LmB5wJm6xbKrfvXZP_ePsPV8PbkTrQ_8m3hOKj8oBDStHeq8sobX5VanyxONAfjJ4mK1TlcjbZdVyNU3X0K5vsEx2Dh1PZFkZ86V3nDkOKKG6KaqlxzDzwxQ"/>
+<div class="absolute top-4 left-4 z-20">
+<span class="inline-flex items-center px-3 py-1 rounded-full bg-primary-container/90 backdrop-blur-sm font-label-mono text-label-mono uppercase text-on-primary-container border border-white/10">Planning</span>
+</div>
+<div class="absolute bottom-6 left-6 z-20">
+<h3 class="font-headline-lg text-headline-lg text-white">Santorini</h3>
+<p class="font-body-md text-body-md text-white/90 mt-1">Greece</p>
+</div>
+</div>
+</div>
+<!-- Card 5 -->
+<div class="masonry-item">
+<div class="relative rounded-xl overflow-hidden shadow-[0_4px_20px_rgba(232,99,74,0.04)] group cursor-pointer">
+<div class="absolute inset-0 bg-black/20 group-hover:bg-black/30 transition-colors z-10"></div>
+<img alt="Machu Picchu" class="w-full h-auto object-cover transition-transform duration-700 group-hover:scale-105" data-alt="A dramatic, misty morning view of the ancient ruins of Machu Picchu nestled amongst lush, steep Andean mountains. The lighting is soft and atmospheric, creating a sense of mystery and epic scale. The earthy greens and subtle stone textures align beautifully with a minimalist-editorial UI, providing a calm, document-centric visual experience." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBrVIDH0TNk4hqHK64beJwIR3DseBfo2RTmI3YwieTNK6zG3bNwSQmFD9Dowpn8z10mHdHhytI4seYumY49Eb5svbFNFa5nnRN4cgjspcvBToEEohE4DzpDzReIYS22hB4Y6h57KuNYrRXx89tgCYr48ZBj9VHnYI1GECYHStrjni4nsiP7Qkez_FuMExxVKvW1_RoTc4oPcWLP6-7JDG-thlDR_JWWtNKj3VDUp9rc_Xnm0nwEu_QJv6GST6PyblJwaeJXOWishns"/>
+<div class="absolute top-4 left-4 z-20">
+<span class="inline-flex items-center px-3 py-1 rounded-full bg-secondary-container/90 backdrop-blur-sm font-label-mono text-label-mono uppercase text-on-secondary-container border border-white/10">Dreaming</span>
+</div>
+<div class="absolute bottom-6 left-6 z-20">
+<h3 class="font-headline-lg text-headline-lg text-white">Machu Picchu</h3>
+<p class="font-body-md text-body-md text-white/90 mt-1">Peru</p>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Floating Action Button -->
+<button class="fixed bottom-24 md:bottom-8 right-margin-mobile md:right-margin-desktop w-14 h-14 bg-[#E8634A] rounded-full shadow-[0_4px_20px_rgba(232,99,74,0.3)] flex items-center justify-center text-white hover:scale-105 transition-transform z-40">
+<span class="material-symbols-outlined text-[28px]" data-icon="add" style="font-variation-settings: 'FILL' 1;">add</span>
+</button>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden bg-surface dark:bg-surface-container-lowest text-primary dark:text-primary-fixed-dim fixed bottom-0 w-full z-50 rounded-t-xl border-t border-outline/10 bg-surface/95 dark:bg-surface-container-lowest/95 backdrop-blur-lg shadow-[0_-4px_20px_rgba(232,99,74,0.04)]">
+<div class="flex justify-around items-center h-16 px-4">
+<button class="flex flex-col items-center justify-center text-primary dark:text-primary-fixed-dim bg-primary-container/10 rounded-full py-1 px-4 scale-95 transition-transform duration-200 hover:text-primary dark:hover:text-primary-fixed-dim transition-all">
+<span class="material-symbols-outlined mb-1" data-icon="explore" style="font-variation-settings: 'FILL' 1;">explore</span>
+<span class="font-label-mono text-label-mono uppercase">Explore</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-all py-1 px-2">
+<span class="material-symbols-outlined mb-1" data-icon="auto_stories">auto_stories</span>
+<span class="font-label-mono text-label-mono uppercase">Journal</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-all py-1 px-2">
+<span class="material-symbols-outlined mb-1" data-icon="map">map</span>
+<span class="font-label-mono text-label-mono uppercase">Itinerary</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-all py-1 px-2">
+<span class="material-symbols-outlined mb-1" data-icon="person">person</span>
+<span class="font-label-mono text-label-mono uppercase">Profile</span>
+</button>
+</div>
+</nav>
+</body></html>
